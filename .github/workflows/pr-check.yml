@@ -44,6 +44,7 @@ jobs:
 
   android-instrumentation:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -62,6 +63,8 @@ jobs:
 
       - name: Run instrumentation tests on Android Emulator
         uses: ReactiveCircus/android-emulator-runner@v2
+        env:
+          ANDROID_I_WANT_MY_TCG: yes
         with:
           api-level: 35
           arch: x86_64
